@@ -115,3 +115,39 @@ python -m unittest -v test_ollama_translator
 ```
 
 The tests use mocked responses and do not require a running Ollama server.
+
+## Git commands used
+
+The initial setup created a local repository and connected it to GitHub:
+
+```bash
+git init -b main
+git remote add origin https://github.com/iportilla/LLM-translator.git
+git fetch origin
+git add .gitignore README.md Translator.py requirements.txt
+git commit -m "Add LLM language translator" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+```
+
+The remote already had an initial README commit. Its history was merged once
+with `git merge --allow-unrelated-histories origin/main --no-edit`; the README
+conflict was resolved and committed before `git push -u origin main`. This
+special merge is not needed for ordinary updates.
+
+For later updates, the commands used included:
+
+```bash
+git fetch origin
+git status --short --branch
+git diff -- README.md
+git diff --check
+git check-ignore -v .env .venv
+git add README.md
+git diff --cached --check
+git diff --cached --stat
+git commit -m "Document alternative Ollama models" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+git push origin main
+git ls-remote origin refs/heads/main
+```
+
+Stage the files relevant to each change; do not commit `.env` or `.venv`.
+If the remote has advanced, integrate its changes before pushing.
