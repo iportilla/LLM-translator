@@ -6,6 +6,7 @@ Two short Python programs that translate text with a large language model (LLM):
 | --- | --- | --- |
 | `translator.py` | OpenAI's online models | An OpenAI API key |
 | `ollama_translator.py` | A free model on your own computer | [Ollama](https://ollama.com/download) |
+| `translator.ipynb` | Either one, step by step in Jupyter | Jupyter, or VS Code |
 
 Both programs ask you two questions, send them to the model, and print the answer:
 
@@ -73,6 +74,23 @@ python translator.py
    ```
 
 The first translation can be slow while the model loads.
+
+## 2c. Or use the notebook
+
+[`translator.ipynb`](translator.ipynb) walks through the same program one step
+per cell, with an explanation above each step. It works with Ollama or OpenAI:
+set `USE_OLLAMA` in the second code cell.
+
+Open it in VS Code (with the Python and Jupyter extensions), or start Jupyter
+from this folder:
+
+```bash
+pip install notebook
+jupyter notebook translator.ipynb
+```
+
+Run the cells in order with **Shift + Enter**. The notebook ends by wrapping the
+steps in a `translate()` function, then gives exercises to try.
 
 ## How the code works
 

@@ -108,6 +108,24 @@ by model and language; compare results for your own text.
 translation, but its recommended prompt format differs from this script's
 general-purpose prompt and may require an adjustment for best results.
 
+## Explore the code in a notebook
+
+[`translator.ipynb`](translator.ipynb) imports `Translator.py` and looks inside
+it: how the `.env` file is read, the JSON request `translate()` sends, how errors
+become clear messages, how the tests use mocks, and how to run the command-line
+tools from a notebook. Set `USE_OLLAMA` in the first code cell to choose Ollama
+or OpenAI.
+
+Open it from this `advanced` folder (so Python can find the scripts) in VS Code,
+or with Jupyter:
+
+```bash
+python -m pip install notebook
+jupyter notebook translator.ipynb
+```
+
+The notebook needs no packages beyond Jupyter itself.
+
 ## Run tests
 
 ```bash
