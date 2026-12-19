@@ -91,7 +91,7 @@ the code is identical.
 
 ## How these are simpler than the original scripts
 
-The original `Translator.py` and `OllamaTranslator.py` (in the folder above) are
+The original `Translator.py` and `OllamaTranslator.py` (in the `advanced` folder) are
 well-built tools, but they use many ideas a beginner hasn't learned yet. These
 versions keep only the core idea.
 
@@ -127,4 +127,4 @@ What we gave up to get there:
    sentences without restarting. Stop when the user types `quit`.
 4. Add a `try`/`except` around the request that prints a friendly message when
    Ollama isn't running. Compare your version with the original
-   `OllamaTranslator.py`.
+   `advanced/OllamaTranslator.py`.
