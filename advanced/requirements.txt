@@ -1,1 +1,4 @@
-# Uses only the Python standard library; no third-party packages are required.
+# The command-line scripts (Translator.py, OllamaTranslator.py) use only the
+# Python standard library. Streamlit is needed only for the web interface
+# (app.py) and its tests (test_app.py).
+streamlit

@@ -1,8 +1,8 @@
 # LLM-translator
 
 An LLM-powered command-line translator using an OpenAI-compatible API or a
-local Ollama model. It uses only the Python standard library, so there are no
-third-party packages to install.
+local Ollama model. The command-line scripts use only the Python standard
+library. The optional web interface (`app.py`) needs Streamlit.
 
 ## Requirements
 
@@ -126,13 +126,35 @@ jupyter notebook translator.ipynb
 
 The notebook needs no packages beyond Jupyter itself.
 
+## Web interface
+
+[`app.py`](app.py) is a [Streamlit](https://streamlit.io) page built on the
+same `translate()` and `load_api_key()` functions as the command-line tools.
+It adds a settings sidebar (backend, model, API base URL, timeout), source and
+target language pickers, a history of earlier translations, and a download
+button. Errors from `translate()` are shown on the page instead of crashing it.
+
+Install Streamlit (the only package the web interface needs) and run the page
+from this folder:
+
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+The OpenAI-compatible backend reads `OPENAI_API_KEY` the same way as
+`Translator.py`, and uses `OPENAI_BASE_URL` and `OPENAI_MODEL` as defaults when
+they are set.
+
 ## Run tests
 
 ```bash
-python -m unittest -v test_ollama_translator
+python -m unittest -v test_ollama_translator test_app
 ```
 
 The tests use mocked responses and do not require a running Ollama server.
+`test_app.py` drives the Streamlit page with Streamlit's `AppTest`, so it needs
+Streamlit installed; `test_ollama_translator.py` needs nothing extra.
 
 ## Git commands used
 

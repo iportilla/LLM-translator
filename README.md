@@ -1,6 +1,6 @@
 # LLM Translator
 
-Command-line programs that translate text with a large language model (LLM),
+Programs that translate text with a large language model (LLM),
 either OpenAI's online models or a free model running on your own computer with
 [Ollama](https://ollama.com/download).
 
@@ -9,8 +9,8 @@ it with `advanced` to see how a short script grows into a robust tool.
 
 | Folder | Who it's for | What you'll see |
 | --- | --- | --- |
-| [`basic/`](basic/) | Students new to Python | About 35 lines per script. Asks two questions with `input()`, calls the model through the `openai` package, prints the answer. |
-| [`advanced/`](advanced/) | Students comfortable with functions and modules | Command-line options with `argparse`, raw HTTP calls with only the standard library, error handling, and unit tests. |
+| [`basic/`](basic/) | Students new to Python | About 35 lines per script. Asks two questions with `input()`, calls the model through the `openai` package, prints the answer. A 45-line Streamlit web page does the same. |
+| [`advanced/`](advanced/) | Students comfortable with functions and modules | Command-line options with `argparse`, raw HTTP calls with only the standard library, error handling, and unit tests. Its Streamlit web page adds settings, history, and tests. |
 
 ## Quick start
 
@@ -23,6 +23,20 @@ source .venv/bin/activate        # Windows: .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python ollama_translator.py      # or: python translator.py (needs an OpenAI key)
 ```
+
+### Prefer a web page?
+
+Each folder has a Streamlit app, `app.py`. After installing the requirements,
+run it from inside the folder:
+
+```bash
+streamlit run app.py
+```
+
+| App | What it shows |
+| --- | --- |
+| [basic/app.py](basic/app.py) | A title, a model choice, two text boxes, and a Translate button. |
+| [advanced/app.py](advanced/app.py) | Reuses `Translator.py`; adds a settings sidebar, language pickers, error messages, history, and a download button. |
 
 ### Prefer notebooks?
 
@@ -37,10 +51,11 @@ run `pip install notebook` and then `jupyter notebook` from inside the folder.
 
 Each folder has its own README with full setup steps:
 
-- [basic/README.md](basic/README.md): setup, the notebook, a step-by-step walk
+- [basic/README.md](basic/README.md): setup, the notebook, the web app, a step-by-step walk
   through the code, how it is simpler than the advanced version, and exercises.
 - [advanced/README.md](advanced/README.md): command-line options, choosing
-  Ollama models, the notebook, running the tests, and the Git workflow used.
+  Ollama models, the notebook, the web interface, running the tests, and the
+  Git workflow used.
 
 ## Two ways to run a model
 

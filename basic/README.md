@@ -7,6 +7,7 @@ Two short Python programs that translate text with a large language model (LLM):
 | `translator.py` | OpenAI's online models | An OpenAI API key |
 | `ollama_translator.py` | A free model on your own computer | [Ollama](https://ollama.com/download) |
 | `translator.ipynb` | Either one, step by step in Jupyter | Jupyter, or VS Code |
+| `app.py` | Either one, as a web page | Streamlit (installed by `requirements.txt`) |
 
 Both programs ask you two questions, send them to the model, and print the answer:
 
@@ -36,10 +37,11 @@ py -m venv .venv
 pip install -r requirements.txt
 ```
 
-This installs two packages:
+This installs three packages:
 
 - `openai`: talks to the model for us.
 - `python-dotenv`: reads your API key from a `.env` file.
+- `streamlit`: turns a Python script into a web page (used by `app.py`).
 
 ## 2a. Run the OpenAI version
 
@@ -91,6 +93,32 @@ jupyter notebook translator.ipynb
 
 Run the cells in order with **Shift + Enter**. The notebook ends by wrapping the
 steps in a `translate()` function, then gives exercises to try.
+
+## 2d. Or use the web app
+
+[`app.py`](app.py) is the same translator as a web page, built with
+[Streamlit](https://streamlit.io). Run it from this folder:
+
+```bash
+streamlit run app.py
+```
+
+Your browser opens the page (if not, go to http://localhost:8501). Pick Ollama
+or OpenAI, type the target language and your text, and click **Translate**.
+Press **Ctrl + C** in the terminal to stop it.
+
+With Streamlit, each widget is one line of Python:
+
+| Code | What appears on the page |
+| --- | --- |
+| `st.title("LLM Translator")` | A big heading |
+| `st.radio("Model", [...])` | Round buttons to pick one option |
+| `st.text_input(...)` / `st.text_area(...)` | A one-line box / a bigger box for typing |
+| `st.button("Translate")` | A button; it is `True` on the run where it was clicked |
+| `st.success(translation)` | A green box with the answer |
+
+Streamlit runs the whole script again from the top every time you click or
+type, so the code reads just like the other two programs.
 
 ## How the code works
 
@@ -146,3 +174,6 @@ What we gave up to get there:
 4. Add a `try`/`except` around the request that prints a friendly message when
    Ollama isn't running. Compare your version with the original
    `advanced/OllamaTranslator.py`.
+5. In `app.py`, replace the target-language text box with
+   `st.selectbox("Translate into", ["Spanish", "French", "German"])`. Then add
+   a second selectbox for the source language and use it in `request`.
