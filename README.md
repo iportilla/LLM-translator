@@ -87,6 +87,27 @@ printf "Hello" | python OllamaTranslator.py --target Spanish --model qwen2.5:7b
 For local-only inference, choose a locally downloaded model rather than an
 Ollama cloud model. The first request may take time while the model loads.
 
+### Other models to try
+
+| Model | Download size | Notes |
+| --- | --- | --- |
+| [Gemma 3 4B](https://ollama.com/library/gemma3) (`gemma3:4b`) | ~3.4 GB | Compact multilingual option. |
+| [Qwen3 8B](https://ollama.com/library/qwen3) (`qwen3:8b`) | ~5.2 GB | Multilingual general-purpose model. |
+| [Aya Expanse 8B](https://ollama.com/library/aya-expanse) (`aya-expanse:8b`) | ~5.1 GB | Trained for 23 languages; check its non-commercial license. |
+
+For example:
+
+```bash
+ollama pull gemma3:4b
+python OllamaTranslator.py --model gemma3:4b --target Spanish "Hello"
+```
+
+Download sizes are not total memory requirements. Translation quality varies
+by model and language; compare results for your own text.
+[TranslateGemma](https://ollama.com/library/translategemma) is designed for
+translation, but its recommended prompt format differs from this script's
+general-purpose prompt and may require an adjustment for best results.
+
 ## Run tests
 
 ```bash
