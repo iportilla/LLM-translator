@@ -1,6 +1,6 @@
-# LLM Language Translator
+# LLM-translator
 
-A command-line translator that uses an OpenAI-compatible chat-completions API.
+An LLM-powered command-line translator that uses an OpenAI-compatible chat-completions API.
 It uses only the Python standard library, so there are no third-party packages
 to install.
 
