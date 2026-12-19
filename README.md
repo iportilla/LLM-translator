@@ -1,13 +1,14 @@
 # LLM-translator
 
-An LLM-powered command-line translator that uses an OpenAI-compatible chat-completions API.
-It uses only the Python standard library, so there are no third-party packages
-to install.
+An LLM-powered command-line translator using an OpenAI-compatible API or a
+local Ollama model. It uses only the Python standard library, so there are no
+third-party packages to install.
 
 ## Requirements
 
 - Python 3.10 or newer
-- An API key for OpenAI or another compatible provider
+- For `Translator.py`: an API key for OpenAI or another compatible provider
+- For `OllamaTranslator.py`: Ollama and a locally installed model
 
 ## Set up a virtual environment
 
@@ -29,7 +30,9 @@ py -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-## Configure the API key
+## OpenAI-compatible translator
+
+### Configure the API key
 
 Add your key to a `.env` file beside `Translator.py`:
 
@@ -40,7 +43,7 @@ OPENAI_API_KEY=your_api_key_here
 An `OPENAI_API_KEY` already set in your shell takes precedence over the `.env`
 value. Keep the key private and do not commit or share the `.env` file.
 
-## Translate text
+### Translate text
 
 ```bash
 python Translator.py --source Spanish --target English "Buenos dias"
@@ -56,3 +59,38 @@ printf "Buenos dias" | python Translator.py --target English
 The default model is `gpt-4o-mini`. Select another model with `--model` or
 `OPENAI_MODEL`. For a compatible provider, set `OPENAI_BASE_URL` in the
 environment or pass `--api-base`.
+
+## Local translation with Ollama
+
+1. [Install Ollama](https://ollama.com/download) and ensure its local server is
+   running. If needed, start it with `ollama serve` in a separate terminal.
+2. Download the default model:
+
+   ```bash
+   ollama pull qwen2.5:7b
+   ```
+
+3. Run the local translator:
+
+   ```bash
+   python OllamaTranslator.py --source Spanish --target English "Buenos dias"
+   ```
+
+No API key is needed. The script connects to Ollama at `127.0.0.1:11434`.
+As with the API translator, `--source` is optional and text can be piped
+through standard input. Use `--model` to select another installed model:
+
+```bash
+printf "Hello" | python OllamaTranslator.py --target Spanish --model qwen2.5:7b
+```
+
+For local-only inference, choose a locally downloaded model rather than an
+Ollama cloud model. The first request may take time while the model loads.
+
+## Run tests
+
+```bash
+python -m unittest -v test_ollama_translator
+```
+
+The tests use mocked responses and do not require a running Ollama server.

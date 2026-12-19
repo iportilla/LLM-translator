@@ -66,6 +66,7 @@ def translate(
     api_key: str,
     model: str,
     api_base: str,
+    timeout: int = 60,
 ) -> str:
     """Return a translation from the configured chat-completions endpoint."""
     endpoint = f"{api_base.rstrip('/')}/chat/completions"
@@ -100,13 +101,15 @@ def translate(
     )
 
     try:
-        with urlopen(request, timeout=60) as response:
+        with urlopen(request, timeout=timeout) as response:
             result = json.loads(response.read().decode("utf-8"))
     except HTTPError as error:
         details = error.read().decode("utf-8", errors="replace")
         raise RuntimeError(f"API returned HTTP {error.code}: {details}") from error
     except URLError as error:
         raise RuntimeError(f"Could not connect to translation API: {error.reason}") from error
+    except TimeoutError as error:
+        raise RuntimeError("Translation API request timed out.") from error
     except (UnicodeDecodeError, json.JSONDecodeError) as error:
         raise RuntimeError("Translation API returned invalid JSON.") from error
 
